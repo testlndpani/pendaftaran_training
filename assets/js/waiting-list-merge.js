@@ -138,6 +138,7 @@
             body: JSON.stringify({
               action: "admin_assign_request_to_schedule",
               admin_username: payload.admin_username,
+              admin_token: payload.admin_token || (typeof window.getAdminToken === "function" ? window.getAdminToken() : ""),
               request_id: payload.sync_request_id,
               schedule_id: select.value
             })

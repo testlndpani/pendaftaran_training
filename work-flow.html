@@ -1099,7 +1099,7 @@ PIC departemen perlu segera menginformasikan perubahan peserta kepada tim L&amp;
 </div>
 <div>
 <h3 id="masterplan-auth-title" class="font-display text-base font-bold leading-tight">Akses Annual Master Plan</h3>
-<p class="text-xs text-white/75">Verifikasi Password Admin &bull; Sheet <code class="font-mono text-primary-fixed">akses_admin</code></p>
+<p class="text-xs text-white/75">Verifikasi Password Admin &bull; Autentikasi Server L&amp;D</p>
 </div>
 </div>
 <button type="button" onclick="closeMasterPlanAuthModal()" class="w-8 h-8 rounded-lg flex items-center justify-center text-white/75 hover:text-white hover:bg-white/10 transition-colors cursor-pointer" aria-label="Tutup">
@@ -1114,6 +1114,13 @@ PIC departemen perlu segera menginformasikan perubahan peserta kepada tim L&amp;
 <div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/40 text-xs text-on-surface-variant leading-relaxed flex items-start gap-2">
 <span class="material-symbols-outlined text-[17px] text-[#9D7828] shrink-0 mt-0.5">shield_lock</span>
 <span>Halaman <strong class="text-on-surface">Annual Training Master Plan (ATMP)</strong> bersifat terbatas. Masukkan <strong class="text-on-surface">Password Admin</strong> untuk melanjutkan.</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<label for="masterplan-auth-username" class="text-xs font-semibold text-on-surface">Username Admin</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">person</span>
+<input type="text" id="masterplan-auth-username" required autocomplete="username" placeholder="Masukkan username admin..." class="w-full h-11 pl-10 pr-4 rounded-xl bg-surface-container-low border border-outline-variant/60 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all">
+</div>
 </div>
 <div class="flex flex-col gap-1.5">
 <label for="masterplan-auth-password" class="text-xs font-semibold text-on-surface">Password Admin</label>

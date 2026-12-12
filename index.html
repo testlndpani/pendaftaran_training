@@ -2789,7 +2789,7 @@ Batal
 </div>
 <div>
 <h3 id="admin-login-title" class="font-headline-sm text-headline-sm font-bold leading-tight">Login Admin Jadwal L&amp;D</h3>
-<p class="text-xs text-white/75">Terhubung ke Sheet <code class="font-mono text-primary-fixed">akses_admin</code></p>
+<p class="text-xs text-white/75">Autentikasi Server L&amp;D (Token Sesi)</p>
 </div>
 </div>
 <button type="button" onclick="closeAdminLoginModal()" class="w-8 h-8 rounded-lg flex items-center justify-center text-white/75 hover:text-white hover:bg-white/10 transition-colors">
@@ -2841,7 +2841,7 @@ Batal
 </div>
 <div>
 <h3 id="masterplan-auth-title" class="font-headline-sm text-headline-sm font-bold leading-tight">Akses Annual Master Plan</h3>
-<p class="text-xs text-white/75">Verifikasi Password Admin &bull; Sheet <code class="font-mono text-primary-fixed">akses_admin</code></p>
+<p class="text-xs text-white/75">Verifikasi Password Admin &bull; Autentikasi Server L&amp;D</p>
 </div>
 </div>
 <button type="button" onclick="closeMasterPlanAuthModal()" class="w-8 h-8 rounded-lg flex items-center justify-center text-white/75 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
@@ -2856,6 +2856,13 @@ Batal
 <div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/40 text-xs text-on-surface-variant leading-relaxed flex items-start gap-2">
 <span class="material-symbols-outlined text-[17px] text-[#9D7828] shrink-0 mt-0.5">shield_lock</span>
 <span>Halaman <strong class="text-on-surface">Annual Training Master Plan (ATMP)</strong> berisi perencanaan dan anggaran pelatihan internal. Masukkan <strong class="text-on-surface">Password Admin</strong> untuk melanjutkan.</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<label for="masterplan-auth-username" class="text-label-md font-semibold text-on-surface">Username Admin</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">person</span>
+<input type="text" id="masterplan-auth-username" autocomplete="username" placeholder="Kosongkan bila sudah login sebagai admin..." class="w-full h-11 pl-10 pr-4 rounded-xl bg-surface-container-low border border-outline-variant/60 text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all">
+</div>
 </div>
 <div class="flex flex-col gap-1.5">
 <label for="masterplan-auth-password" class="text-label-md font-semibold text-on-surface">Password Admin</label>
