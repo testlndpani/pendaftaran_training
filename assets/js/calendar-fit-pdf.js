@@ -79,7 +79,12 @@
     if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s))) return new Date(+m[1], +m[2] - 1, +m[3]);
     if ((m = /^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/.exec(s))) return new Date(+m[3], +m[2] - 1, +m[1]);
     var d = new Date(s);
-    return isNaN(d) ? null : new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    if (!isNaN(d)) return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    if (typeof window.parseDateString === 'function') {
+      var p = window.parseDateString(s);
+      if (p && p.year && p.month && p.day) return new Date(p.year, p.month - 1, p.day);
+    }
+    return null;
   }
 
   function parseHour(v) {
@@ -122,6 +127,10 @@
     if (st == null) st = 8 * 60;
     var en = parseHour(item.end_hour || item.jam_selesai);
     var dur = parseFloat(item.duration_hour || item.durasi_jam);
+    if (!(dur > 0) && item.duration) {
+      var dm = /(\d+(?:\.\d+)?)\s*(?:jam|hour)/i.exec(String(item.duration));
+      if (dm) dur = parseFloat(dm[1]);
+    }
     if (en == null || (item.end_hour == null && item.jam_selesai == null)) {
       en = st + Math.round((dur > 0 ? dur : CFG.defaultDurationHour) * 60);
     }
@@ -145,8 +154,17 @@
   function collectSessions(type, year, month) {
     var out = [];
     if (type === 'external') {
-      pickArr('EXTERNAL_DATA').forEach(function (i) { if (i) expand(i, 'ext', year, month, out, 'ext'); });
-      pickArr('AGENDA_DATA').forEach(function (i) { if (i) expand(i, 'evt', year, month, out, 'evt'); });
+      var extItems = pickArr('EXTERNAL_ITEMS');
+      if (extItems.length) {
+        extItems.forEach(function (i) {
+          if (!i || /batal|cancel/i.test(i.status || '')) return;
+          var isEvt = i.source_type === 'agenda_event' || i.category === 'agenda_event';
+          expand(i, isEvt ? 'evt' : 'ext', year, month, out, isEvt ? 'evt' : 'ext');
+        });
+      } else {
+        pickArr('EXTERNAL_DATA').forEach(function (i) { if (i) expand(i, 'ext', year, month, out, 'ext'); });
+        pickArr('AGENDA_DATA').forEach(function (i) { if (i) expand(i, 'evt', year, month, out, 'evt'); });
+      }
     } else {
       var list = pickArr('LIVE_SCHEDULES');
       if (!list.length) list = pickArr('DATABASE_DATA');

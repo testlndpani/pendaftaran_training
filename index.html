@@ -15,6 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400,0..1&display=block" rel="stylesheet">
 <link rel="stylesheet" href="assets/index.css">
 <link rel="stylesheet" href="assets/calendar-redesign.css">
+<link rel="stylesheet" href="assets/soft-theme.css">
 <script>(function(){var d=document.documentElement;function r(){d.classList.add('icons-ready')}try{document.fonts.load('1em "Material Symbols Outlined"').then(r,r)}catch(e){r()}setTimeout(r,2500)})()</script>
 </head>
 <body class="has-bnav bg-surface text-on-surface antialiased min-h-screen flex flex-col">
@@ -161,44 +162,64 @@ onerror="this.onerror=null;this.src='Logo-MGR-Long-default.png';">
 </div>
 </div>
 <section id="section-beranda" class="w-full hidden">
-<div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-12 flex flex-col gap-8 sm:gap-10">
-<div class="home-rise relative grid lg:grid-cols-[1.05fr_1fr] items-stretch border border-outline-variant/60 rounded-xl bg-surface-container-low overflow-hidden">
-<div class="relative z-10 flex flex-col justify-center gap-4 sm:gap-5 p-5 sm:p-10 lg:p-14">
-<h1 class="font-headline-xl text-headline-xl text-on-surface">Pelatihan Karyawan<br>Pani Gold Project</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">Mohon periksa jadwal dan kapasitas peserta yang masih tersedia. Selanjutnya, Anda dapat melakukan registrasi untuk diri sendiri maupun staf dan mitra yang ditugaskan.</p>
-<div id="hero-actions" class="flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3 pt-1">
-<button type="button" onclick="switchPageTab('pendaftaran')" class="w-full sm:w-auto h-11 px-5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold inline-flex items-center justify-center gap-2 transition-colors"><span class="material-symbols-outlined text-[20px]">how_to_reg</span>Daftarkan Peserta</button>
-<button type="button" onclick="switchPageTab('jadwal')" class="w-full sm:w-auto h-11 px-5 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-label-lg text-label-lg font-semibold inline-flex items-center justify-center gap-2 transition-colors"><span class="material-symbols-outlined text-[20px]">calendar_month</span>Internal Training</button>
-<button type="button" onclick="switchPageTab('external')" class="w-full sm:w-auto h-11 px-5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-label-lg text-label-lg font-semibold inline-flex items-center justify-center gap-2 transition-colors shadow-xs"><span class="material-symbols-outlined text-[20px]">event_available</span>External &amp; Event Calendar</button>
-<button type="button" onclick="switchPageTab('ruangan')" class="w-full sm:w-auto h-11 px-5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white font-label-lg text-label-lg font-semibold inline-flex items-center justify-center gap-2 transition-colors shadow-xs"><span class="material-symbols-outlined text-[20px]">meeting_room</span>Jadwal &amp; Penggunaan Ruangan</button>
-<button type="button" onclick="switchPageTab('kompetensi')" class="w-full sm:w-auto h-11 px-5 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-label-lg text-label-lg font-semibold inline-flex items-center justify-center gap-2 transition-colors"><span class="material-symbols-outlined text-[20px]">workspace_premium</span>Catat Kompetensi</button>
-<a href="annual-training-master-plan.html" class="w-full sm:w-auto h-11 px-5 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-label-lg text-label-lg font-semibold inline-flex items-center justify-center gap-2 transition-colors"><span class="material-symbols-outlined text-[20px] text-primary">view_timeline</span>Annual Master Plan</a>
-<button type="button" onclick="openWaitingListModal()" class="w-full sm:w-auto h-11 px-5 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-900 font-label-lg text-label-lg font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer" title="Lihat Waiting List &amp; Permintaan Jadwal Training"><span class="material-symbols-outlined text-[20px] text-amber-700">hourglass_top</span>Waiting List <span id="home-waiting-list-badge" class="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-600 text-white">0</span></button>
-<a href="work-flow.html" class="w-full sm:w-auto h-11 px-5 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-label-lg text-label-lg font-semibold inline-flex items-center justify-center gap-2 transition-colors"><span class="material-symbols-outlined text-[20px] text-[#9D7828]">route</span>Work Flow &amp; Panduan</a>
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-12 flex flex-col gap-6 sm:gap-10">
+<div class="home-rise st-hero-card relative grid lg:grid-cols-[1.05fr_1fr] items-stretch overflow-hidden">
+<div class="relative z-10 flex flex-col justify-center gap-4 sm:gap-5 p-6 sm:p-10 lg:p-14">
+<div class="st-hero-kicker">
+<span class="st-hero-kicker-dot"></span>
+<span>Learning &amp; Development &bull; Pani Gold Project</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Pelatihan Karyawan<br>Pani Gold Project</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg leading-relaxed">Periksa jadwal dan ketersediaan kuota pelatihan dengan nyaman, lalu lakukan registrasi mandiri maupun kolektif untuk staf dan mitra kerja Anda.</p>
+<div id="hero-actions" class="pt-1">
+<div class="st-hero-primary-row">
+<button type="button" onclick="switchPageTab('pendaftaran')" class="w-full sm:w-auto h-11 px-5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold inline-flex items-center justify-center gap-2 transition-all cursor-pointer"><span class="material-symbols-outlined text-[20px]">how_to_reg</span>Daftarkan Peserta</button>
+<button type="button" onclick="switchPageTab('jadwal')" class="w-full sm:w-auto h-11 px-5 rounded-xl border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-label-lg text-label-lg font-semibold inline-flex items-center justify-center gap-2 transition-all shadow-xs cursor-pointer"><span class="material-symbols-outlined text-[20px] text-primary">calendar_month</span>Kalender Internal</button>
+</div>
+<div class="st-hero-shortcuts">
+<button type="button" onclick="switchPageTab('external')" class="st-shortcut-pill"><span class="material-symbols-outlined text-emerald-700">event_available</span><span>External &amp; Event</span></button>
+<button type="button" onclick="switchPageTab('ruangan')" class="st-shortcut-pill"><span class="material-symbols-outlined text-indigo-700">meeting_room</span><span>Jadwal Ruangan</span></button>
+<button type="button" onclick="switchPageTab('kompetensi')" class="st-shortcut-pill"><span class="material-symbols-outlined text-primary">workspace_premium</span><span>Catat Kompetensi</span></button>
+<button type="button" onclick="openWaitingListModal()" class="st-shortcut-pill" title="Lihat Waiting List &amp; Permintaan Jadwal Training"><span class="material-symbols-outlined text-amber-700">hourglass_top</span><span>Waiting List</span><span id="home-waiting-list-badge" class="px-1.5 py-0.5 text-[10.5px] font-bold rounded-full bg-amber-600 text-white leading-none">0</span></button>
+<a href="annual-training-master-plan.html" class="st-shortcut-pill"><span class="material-symbols-outlined text-primary">view_timeline</span><span>Annual Master Plan</span></a>
+<a href="work-flow.html" class="st-shortcut-pill"><span class="material-symbols-outlined text-[#9D7828]">route</span><span>Work Flow &amp; Panduan</span></a>
 </div>
 </div>
-<div class="relative h-[340px] sm:h-[430px] lg:h-auto lg:min-h-[500px]">
-<div class="absolute right-0 bottom-0 w-[92%] h-[86%] bg-primary" style="clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)"></div>
-<div class="absolute right-0 bottom-0 w-[92%] h-1 bg-[#9D7828]"></div>
+</div>
+<div class="st-hero-visual relative h-[340px] sm:h-[430px] lg:h-auto lg:min-h-[500px]">
+<div class="st-hero-backdrop"></div>
+<div class="st-hero-goldline"></div>
 <img class="amb-img on" alt="Brand ambassador Merdeka Gold Resources" src="ambassador-1.webp" width="442" height="820" fetchpriority="high" decoding="async">
 <img class="amb-img" alt="Brand ambassador K3 Merdeka Gold Resources" src="ambassador-2.webp" width="726" height="820" loading="lazy" decoding="async">
 <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-<button type="button" class="amb-dot w-6 h-1 rounded-sm bg-white" aria-label="Foto 1"></button>
-<button type="button" class="amb-dot w-6 h-1 rounded-sm bg-white/40" aria-label="Foto 2"></button>
+<button type="button" class="amb-dot w-6 h-1.5 rounded-full bg-white" aria-label="Foto 1"></button>
+<button type="button" class="amb-dot w-6 h-1.5 rounded-full bg-white/40" aria-label="Foto 2"></button>
 </div>
 </div>
 </div>
-<div class="home-rise grid grid-cols-3 border border-outline-variant/60 rounded-xl divide-x divide-outline-variant/60 bg-surface-container-lowest overflow-hidden">
-<div class="p-3 sm:p-5 text-center sm:text-left"><div id="home-stat-aktif" class="font-headline-xl text-headline-xl text-primary">-</div><div class="text-[11px] sm:text-body-sm text-on-surface-variant leading-tight">Pelatihan aktif</div></div>
-<div class="p-3 sm:p-5 text-center sm:text-left"><div id="home-stat-kursi" class="font-headline-xl text-headline-xl text-primary">-</div><div class="text-[11px] sm:text-body-sm text-on-surface-variant leading-tight">Kursi tersedia</div></div>
-<div class="p-3 sm:p-5 text-center sm:text-left"><div id="home-stat-bulan" class="font-headline-xl text-headline-xl text-primary">-</div><div class="text-[11px] sm:text-body-sm text-on-surface-variant leading-tight">Sesi bulan ini</div></div>
+<div class="home-rise st-stat-grid">
+<div class="st-stat-card">
+<div><div id="home-stat-aktif" class="font-headline-xl text-headline-xl text-primary leading-tight">-</div><div class="text-[11.5px] sm:text-body-sm text-on-surface-variant font-medium mt-0.5">Pelatihan aktif</div></div>
+<span class="st-stat-icon st-stat-icon--blue"><span class="material-symbols-outlined text-[20px]">school</span></span>
 </div>
-<div class="home-rise">
-<div class="flex items-center justify-between pb-3 border-b border-outline-variant/60">
+<div class="st-stat-card">
+<div><div id="home-stat-kursi" class="font-headline-xl text-headline-xl text-emerald-700 leading-tight">-</div><div class="text-[11.5px] sm:text-body-sm text-on-surface-variant font-medium mt-0.5">Kursi tersedia</div></div>
+<span class="st-stat-icon st-stat-icon--sage"><span class="material-symbols-outlined text-[20px]">event_seat</span></span>
+</div>
+<div class="st-stat-card">
+<div><div id="home-stat-bulan" class="font-headline-xl text-headline-xl text-on-surface leading-tight">-</div><div class="text-[11.5px] sm:text-body-sm text-on-surface-variant font-medium mt-0.5">Sesi bulan ini</div></div>
+<span class="st-stat-icon st-stat-icon--gold"><span class="material-symbols-outlined text-[20px]">calendar_month</span></span>
+</div>
+</div>
+<div class="home-rise st-upcoming-card">
+<div class="flex items-center justify-between pb-3 mb-1 border-b border-outline-variant/50">
+<div>
 <h2 class="font-title-lg text-title-lg font-semibold text-on-surface">Pelatihan Terdekat</h2>
-<button type="button" onclick="switchPageTab('jadwal')" class="font-label-md text-label-md font-semibold text-primary hover:underline inline-flex items-center gap-1">Semua jadwal<span class="material-symbols-outlined text-[16px]">arrow_forward</span></button>
+<p class="text-xs text-on-surface-variant mt-0.5">Jadwal pelatihan mendatang yang dapat langsung dipilih untuk pendaftaran</p>
 </div>
-<div id="home-upcoming" class="divide-y divide-outline-variant/50">
+<button type="button" onclick="switchPageTab('jadwal')" class="h-9 px-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/40 font-label-md text-label-md font-semibold text-primary inline-flex items-center gap-1.5 transition-all cursor-pointer shrink-0"><span>Semua jadwal</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></button>
+</div>
+<div id="home-upcoming" class="divide-y divide-outline-variant/40">
 <div class="py-6 px-4 rounded-2xl bg-surface-container-low/60 border border-outline-variant/30 flex flex-col items-center text-center gap-3 animate-pulse">
 <div class="w-12 h-12 rounded-2xl bg-primary-fixed/70 flex items-center justify-center text-2xl select-none soft-float"><span class="material-symbols-outlined text-primary text-[30px]">hourglass_top</span></div>
 <div class="flex flex-col gap-1 max-w-sm">
@@ -218,10 +239,10 @@ onerror="this.onerror=null;this.src='Logo-MGR-Long-default.png';">
 <div class="flex flex-col gap-8 pb-16">
 <div class="w-full">
 <form class="w-full flex flex-col gap-6" id="trainingRegistrationForm" onsubmit="event.preventDefault(); submitForm();">
-<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-surface-container flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="st-page-banner bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-surface-container flex flex-col md:flex-row md:items-center justify-between gap-4">
 <div class="flex flex-col gap-1.5">
 <div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
-<span class="flex items-center gap-1 hover:text-primary transition-colors cursor-pointer" onclick="window.location.reload();">
+<span class="flex items-center gap-1 hover:text-primary transition-colors cursor-pointer" onclick="switchPageTab('beranda')">
 <span class="material-symbols-outlined text-[16px]">home</span> Beranda
 </span>
 <span class="text-outline">/</span>
@@ -233,14 +254,11 @@ onerror="this.onerror=null;this.src='Logo-MGR-Long-default.png';">
 <p class="font-body-sm text-body-sm text-on-surface-variant">Lengkapi data peserta, detail program pelatihan, jadwal pelaksanaan, dan berkas otorisasi pimpinan.</p>
 </div>
 <div class="flex flex-wrap items-center gap-3 self-start md:self-center">
-<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/60">
-<span class="material-symbols-outlined text-primary text-[18px]">schedule</span>
-</div>
-<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary-fixed border border-primary-fixed-dim">
-<span class="material-symbols-outlined text-primary text-[18px]">assignment</span>
+<div class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-primary-fixed border border-primary-fixed-dim">
+<span class="material-symbols-outlined text-primary text-[19px]">assignment</span>
 <div class="flex flex-col">
-<span class="font-label-sm text-[11px] text-on-primary-fixed-variant leading-none">Status Registrasi</span>
-<span class="font-label-md text-label-md text-primary font-bold" id="statusRegistrasiLabel">Baru</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant leading-none">Status Registrasi</span>
+<span class="font-label-md text-label-md text-primary font-bold mt-0.5" id="statusRegistrasiLabel">Baru</span>
 </div>
 </div>
 </div>
@@ -604,7 +622,7 @@ Saran Nama Pelatihan dari Jadwal Resmi:
 <div class="flex flex-col gap-1.5">
 <div class="flex items-center justify-between">
 <label class="font-label-sm text-label-sm text-on-surface font-medium" for="trainingHourInput">Waktu / Jam Mulai</label>
-<span id="hourHelper" class="text-[11px] text-primary font-medium hidden">(Default: 08:00 WIB • Ditentukan Admin)</span>
+<span id="hourHelper" class="text-[11px] text-primary font-medium hidden">(Default: 08:00 WITA • Ditentukan Admin)</span>
 </div>
 <input class="w-full h-10 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary shadow-sm" id="trainingHourInput" readonly="" type="text" value="" placeholder="Pilih modul untuk memuat jam...">
 </div>
@@ -685,8 +703,8 @@ Saran Nama Pelatihan dari Jadwal Resmi:
 </div>
 </section>
 <section id="section-jadwal" class="w-full hidden transition-all duration-200">
-<div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-6">
-<div class="flex flex-col gap-4 pb-4 border-b border-surface-container-high/60">
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col gap-5">
+<div class="st-page-banner flex flex-col gap-4">
 <div class="flex flex-col gap-2 max-w-3xl">
 <div class="flex flex-wrap items-center gap-2.5">
 <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm uppercase tracking-wider font-semibold whitespace-nowrap shrink-0">
@@ -781,6 +799,20 @@ Hari Ini
 <option value="2026-9">Oktober 2026</option>
 <option value="2026-10">November 2026</option>
 <option value="2026-11">Desember 2026</option>
+</optgroup>
+<optgroup label="Tahun 2027">
+<option value="2027-0">Januari 2027</option>
+<option value="2027-1">Februari 2027</option>
+<option value="2027-2">Maret 2027</option>
+<option value="2027-3">April 2027</option>
+<option value="2027-4">Mei 2027</option>
+<option value="2027-5">Juni 2027</option>
+<option value="2027-6">Juli 2027</option>
+<option value="2027-7">Agustus 2027</option>
+<option value="2027-8">September 2027</option>
+<option value="2027-9">Oktober 2027</option>
+<option value="2027-10">November 2027</option>
+<option value="2027-11">Desember 2027</option>
 </optgroup>
 </select>
 <span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline text-[18px] pointer-events-none">expand_more</span>
@@ -1173,7 +1205,7 @@ Kalender ini telah <strong class="text-emerald-900 font-bold">disepakati bersama
 <h3 id="week-view-title" class="font-title-md text-title-md font-bold text-on-surface">Jadwal Mingguan</h3>
 <span id="week-count-badge" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-label-sm font-semibold">0 Pelatihan Terjadwal</span>
 </div>
-<p class="text-body-sm text-on-surface-variant">Situs Tambang Pani Gold Project &bull; WIB</p>
+<p class="text-body-sm text-on-surface-variant">Situs Tambang Pani Gold Project &bull; WITA</p>
 </div>
 <div id="week-capacity-summary" class="text-body-sm text-on-surface-variant"></div>
 </div>
@@ -1335,7 +1367,7 @@ Hari Ini
 </button>
 </div>
 </div>
-<div id="cal-room-lanes-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+<div id="cal-room-lanes-container" class="w-full">
 </div>
 </div>
 </div>
@@ -1343,8 +1375,8 @@ Hari Ini
 </div>
 </section>
 <section id="section-external" class="w-full hidden transition-all duration-200">
-<div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-6">
-<div class="flex flex-col gap-4 pb-4 border-b border-surface-container-high/60">
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col gap-5">
+<div class="st-page-banner st-page-banner--external flex flex-col gap-4">
 <div class="flex flex-col gap-2 max-w-3xl">
 <div class="flex flex-wrap items-center gap-2.5">
 <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-label-sm text-label-sm uppercase tracking-wider font-semibold whitespace-nowrap shrink-0">
@@ -1540,7 +1572,7 @@ Hari Ini
 <h3 id="ext-week-view-title" class="font-title-md text-title-md font-bold text-on-surface">Jadwal Mingguan</h3>
 <span id="ext-week-count-badge" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-label-sm font-semibold">0 Agenda Terjadwal</span>
 </div>
-<p class="text-body-sm text-on-surface-variant">Situs Tambang Pani Gold Project &bull; WIB</p>
+<p class="text-body-sm text-on-surface-variant">Situs Tambang Pani Gold Project &bull; WITA</p>
 </div>
 <div id="ext-week-capacity-summary" class="text-body-sm text-on-surface-variant"></div>
 </div>
@@ -1576,7 +1608,7 @@ External &amp; Event Calendar
 <section id="section-kompetensi" class="w-full px-4 sm:px-6 lg:px-8 py-2 hidden transition-all duration-200">
 <div class="flex flex-col w-full max-w-[1240px] mx-auto px-4 md:px-8 py-8">
 <div class="flex flex-col gap-6 pb-16">
-<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-surface-container flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="st-page-banner bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-surface-container flex flex-col md:flex-row md:items-center justify-between gap-4">
 <div class="flex flex-col gap-1.5">
 <div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
 <span class="flex items-center gap-1 hover:text-primary transition-colors cursor-pointer" onclick="switchPageTab('beranda')">
@@ -1814,8 +1846,8 @@ External &amp; Event Calendar
 </div>
 </section>
 <section id="section-ruangan" class="w-full hidden transition-all duration-200">
-<div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-6">
-<div class="flex flex-col gap-4 pb-4 border-b border-surface-container-high/60">
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col gap-5">
+<div class="st-page-banner st-page-banner--rooms flex flex-col gap-4">
 <div class="flex flex-col gap-2 max-w-3xl">
 <div class="flex flex-wrap items-center gap-2.5">
 <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-indigo-100 text-indigo-900 font-label-sm text-label-sm uppercase tracking-wider font-semibold whitespace-nowrap shrink-0">
@@ -2469,14 +2501,14 @@ Tanggal Selesai Pelatihan <span class="text-error">*</span>
 <span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
 Waktu / Jam Mulai Pelatihan <span class="text-error">*</span>
 </label>
-<input type="text" id="assign-date-hour" list="assign-date-hours-list" value="08:00 WIB" required placeholder="Contoh: 08:00 WIB" class="w-full h-10 px-3 rounded-xl bg-surface-container-lowest border border-outline-variant font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary shadow-xs">
+<input type="text" id="assign-date-hour" list="assign-date-hours-list" value="08:00 WITA" required placeholder="Contoh: 08:00 WITA" class="w-full h-10 px-3 rounded-xl bg-surface-container-lowest border border-outline-variant font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary shadow-xs">
 <datalist id="assign-date-hours-list">
-<option value="08:00 WIB">08:00 WIB (Pagi)</option>
-<option value="08:30 WIB">08:30 WIB</option>
-<option value="09:00 WIB">09:00 WIB</option>
-<option value="10:00 WIB">10:00 WIB</option>
-<option value="13:00 WIB">13:00 WIB (Siang)</option>
-<option value="14:00 WIB">14:00 WIB</option>
+<option value="08:00 WITA">08:00 WITA (Pagi)</option>
+<option value="08:30 WITA">08:30 WITA</option>
+<option value="09:00 WITA">09:00 WITA</option>
+<option value="10:00 WITA">10:00 WITA</option>
+<option value="13:00 WITA">13:00 WITA (Siang)</option>
+<option value="14:00 WITA">14:00 WITA</option>
 </datalist>
 </div>
 <div class="flex flex-col gap-1.5">
@@ -2747,7 +2779,7 @@ Disamarkan demi privasi
 <span>Pratinjau Jam:</span>
 </div>
 <div id="rb-end-hour-preview" class="font-semibold text-right">
-<span class="font-mono font-bold text-indigo-700">08:00 - 10:00 WIB</span> (Total Durasi: <strong>2 Jam</strong>)
+<span class="font-mono font-bold text-indigo-700">08:00 - 10:00 WITA</span> (Total Durasi: <strong>2 Jam</strong>)
 </div>
 </div>
 <div>
@@ -3002,7 +3034,7 @@ ID Jadwal (Auto-Generate)
 <input type="date" id="admin-input-end-date" onchange="handleAdminDateChange()" class="w-full h-10 px-3 rounded-xl bg-surface-container-lowest border border-outline-variant/70 text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary">
 </div>
 <div class="md:col-span-2 flex flex-col gap-1.5">
-<label for="admin-input-start-hour" class="text-label-md font-semibold text-on-surface">Jam Mulai (WIB/WITA)</label>
+<label for="admin-input-start-hour" class="text-label-md font-semibold text-on-surface">Jam Mulai (WITA)</label>
 <input type="time" id="admin-input-start-hour" value="08:00" class="w-full h-10 px-3 rounded-xl bg-surface-container-lowest border border-outline-variant/70 text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary">
 </div>
 <div class="md:col-span-2 flex flex-col gap-1.5">

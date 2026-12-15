@@ -9,25 +9,34 @@
 
   /* Ubah di sini bila ingin tampilan awal berbeda: 'detail' (halaman menggulir) atau 'compact' (pas satu layar) */
   var DEFAULT_DENSITY = 'detail';
-  var DEFAULT_PAST = '0.5';
+  var DEFAULT_PAST = '0.75';
   var DETAIL_LIMIT = 3;            /* jumlah kartu per hari sebelum "+N lagi" pada mode Detail */
 
   var KEY_DENSITY = 'cr_cal_density';
-  var KEY_PAST = 'cr_cal_past';
+  var KEY_PAST = 'cr_cal_past_v2';
   var DENSITIES = ['compact', 'detail'];
-  var PASTS = ['0.3', '0.5', '0.75', '1'];
+  var PASTS = ['0.45', '0.6', '0.75', '1'];
 
-  /* Warna legenda mengikuti colorFor() di index-core.js. Jika pemetaan warna di sana berubah, ubah juga di sini. */
+  /* Warna legenda mengikuti aksen lembut di soft-theme.css & colorFor() di index-core.js. */
   var KINDS = {
     internal: {
       panel: 'view-month', grid: 'month-calendar-grid', box: '.day-events-container', count: 'calendar-session-count',
       unit: 'Sesi',
-      legend: [['#9D7828', 'K3 / HSE'], ['#4E45D5', 'IT'], ['#047857', 'Sertifikasi / Audit'], ['#004870', 'Keuangan'], ['#0037B0', 'Umum'], ['req', 'Request (REQ)'], ['past', 'Sesi lampau']]
+      legend: [
+        ['#b88c38', 'High-Risk K3'],
+        ['#c7646c', 'Emergency & P3K'],
+        ['#4270b3', 'Risk & Hazard'],
+        ['#2d8294', 'Teknis'],
+        ['#2f8568', 'Sertifikasi'],
+        ['#6864bc', 'IT & Manajemen'],
+        ['req', 'Request'],
+        ['past', 'Lampau']
+      ]
     },
     external: {
       panel: 'ext-view-month', grid: 'ext-month-calendar-grid', box: '.ext-day-events', count: 'ext-calendar-session-count',
       unit: 'Agenda',
-      legend: [['#047857', 'Training external'], ['#0D9488', 'Agenda / event'], ['past', 'Sesi lampau']]
+      legend: [['#2f8266', 'Training external'], ['#2e808a', 'Agenda / event'], ['past', 'Lampau']]
     }
   };
 
@@ -90,7 +99,7 @@
       return s;
     }
     wrap.appendChild(seg('density', 'Tampilan', [['compact', 'Ringkas'], ['detail', 'Detail']]));
-    wrap.appendChild(seg('past', 'Lampau', [['0.3', '30%'], ['0.5', '50%'], ['0.75', '75%'], ['1', '100%']]));
+    wrap.appendChild(seg('past', 'Lampau', [['0.45', '45%'], ['0.6', '60%'], ['0.75', '75%'], ['1', '100%']]));
     return wrap;
   }
 
@@ -183,7 +192,9 @@
       ? s.peserta.length
       : (Number(s.total_terdaftar) || Math.max(0, total - (Number(s.sisa_kuota) || 0)));
     var pct = Math.min(100, Math.round(reg / total * 100));
-    return { reg: reg, total: total, pct: pct, full: reg >= total || /penuh/i.test(s.status || '') };
+    var rem = Math.max(0, total - reg);
+    var closed = typeof window.isRegClosedOnly === 'function' && window.isRegClosedOnly(s);
+    return { reg: reg, total: total, rem: rem, pct: pct, closed: closed, full: reg >= total || /penuh/i.test(s.status || '') };
   }
 
   function decorate(kind, ym) {
@@ -264,20 +275,23 @@
       var items = chipsOf(box);
       items.forEach(function (c, i) {
         c.classList.add('cr-ev');
-        c.classList.remove('cr-hidden');
+        c.classList.remove('cr-hidden', 'cr-has-quota');
         c.classList.toggle('cr-ev--line', detail && i > 0);
         var q = c.querySelector(':scope > .cr-quota');
         if (q) q.remove();
         if (detail && i === 0 && kind === 'internal') {
           var info = quotaFor(c);
           if (info) {
+            c.classList.add('cr-has-quota');
             var qb = el('div', 'cr-quota');
             qb.setAttribute('data-full', info.full ? '1' : '0');
+            if (info.closed) qb.setAttribute('data-closed', '1');
             var row = el('div', 'cr-quota-row');
-            row.appendChild(el('span', null, 'Kuota ' + info.reg + '/' + info.total));
-            row.appendChild(el('span', null, info.full ? 'Penuh' : info.pct + '%'));
+            row.appendChild(el('span', 'cr-quota-num', info.reg + '/' + info.total + ' peserta'));
+            var stateText = info.closed ? 'Ditutup' : info.full ? 'Penuh' : 'Sisa ' + info.rem;
+            row.appendChild(el('span', 'cr-quota-state', stateText));
             var bar = el('div', 'cr-quota-bar');
-            var fill = el('i'); fill.style.width = info.pct + '%';
+            var fill = el('i'); fill.style.width = (info.pct > 0 ? Math.max(4, info.pct) : 0) + '%';
             bar.appendChild(fill);
             qb.appendChild(row); qb.appendChild(bar);
             c.appendChild(qb);
